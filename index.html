@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6750d8">
+<meta name="description" content="PDF Studio — free browser-based PDF tools.">
+<title>PDF Studio — Free PDF Toolkit</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./"><span class="brand-icon">▤</span><span>PDF <b>Studio</b></span></a>
+<div class="top-actions"><span class="local-pill">✓ Processed on your device</span><button id="themeToggle" class="icon-button" aria-label="Toggle theme">◐</button></div>
+</header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">YOUR PRIVATE DOCUMENT WORKSPACE</div><h1>Everything PDF.<br><span>All in one place.</span></h1><p>Convert and organize documents directly in your browser. No account. No upload server. No hosting bill.</p></section>
+<nav class="tool-tabs" aria-label="PDF tools">
+<button class="tab active" data-tool="images">▧ <span>Images to PDF</span></button>
+<button class="tab" data-tool="render">▤ <span>PDF to Images</span></button>
+<button class="tab" data-tool="merge">⊕ <span>Merge PDF</span></button>
+<button class="tab" data-tool="split">⌑ <span>Split PDF</span></button>
+<button class="tab" data-tool="rotate">↻ <span>Rotate PDF</span></button>
+<button class="tab" data-tool="compress">⇩ <span>Optimize PDF</span></button>
+</nav>
+<section class="workspace">
+<div class="tool-heading"><div><div class="eyebrow" id="toolEyebrow">IMAGE CONVERSION</div><h2 id="toolTitle">Images to PDF</h2><p id="toolDescription">Turn multiple images into a single polished PDF.</p></div><span class="privacy-pill">⌑ Files stay on your device</span></div>
+<div id="uploadZone" class="dropzone"><input id="fileInput" type="file" multiple accept="image/*"><div class="upload-icon">↑</div><h3>Drop your files here</h3><p>or <label for="fileInput" class="browse-link">browse files</label> on your device</p><small id="acceptHint">JPG, PNG, WEBP or BMP · Multiple images</small></div>
+<div id="filePanel" class="file-panel hidden"><div class="file-panel-head"><b id="fileCount">0 files selected</b><button id="clearFiles" class="text-button">Remove all</button></div><div id="fileList" class="file-list"></div></div>
+<section id="options" class="options"><div class="section-label">CONVERSION SETTINGS</div>
+<div class="option-grid" id="imageOptions">
+<label>Page size<select id="pageSize"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option><option>Legal</option><option>Original</option><option>Custom</option></select></label>
+<label>Orientation<select id="orientation"><option value="auto">Auto detect</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Image placement<select id="fit"><option value="fit">Fit (show whole image)</option><option value="fill">Fill (crop edges)</option><option value="stretch">Stretch</option></select></label>
+<label>Background<select id="background"><option value="white">White</option><option value="black">Black</option></select></label>
+<label>Margin (mm)<input id="margin" type="number" min="0" max="50" value="8"></label>
+<label>Image quality<select id="quality"><option value="95">High</option><option value="85" selected>Balanced</option><option value="60">Smaller file</option></select></label>
+<label class="custom-size hidden">Custom width (mm)<input id="customWidth" type="number" min="20" max="1000" value="210"></label>
+<label class="custom-size hidden">Custom height (mm)<input id="customHeight" type="number" min="20" max="1000" value="297"></label>
+</div>
+<div class="option-grid hidden" id="renderOptions">
+<label>Image format<select id="renderFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+<label>Render quality<select id="renderQuality"><option value="95">High</option><option value="85" selected>Balanced</option><option value="65">Smaller</option></select></label>
+<label>Resolution<select id="renderScale"><option value="1">Standard</option><option value="1.5" selected>High</option><option value="2">Very high</option><option value="3">Maximum</option></select></label>
+</div>
+<div class="option-grid hidden" id="rotateOptions"><label>Rotate all pages<select id="angle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></label></div>
+<p class="hint" id="toolHint">Each image becomes one PDF page. Images are processed locally in this browser.</p>
+</section>
+<div class="action-row"><button id="processBtn" class="primary-button" disabled><span id="processLabel">Convert to PDF</span><span>→</span></button><span id="progressText" class="progress-text" role="status"></span></div>
+<div id="result" class="result hidden"></div><div id="error" class="error hidden" role="alert"></div>
+</section>
+<section class="feature-row"><div><span>⌑</span><b>Private by design</b><small>Your files are not sent to a PDF Studio server.</small></div><div><span>⚡</span><b>No account needed</b><small>Open the website and start converting.</small></div><div><span>▣</span><b>Works everywhere</b><small>Responsive on phones, tablets and computers.</small></div></section>
+<footer>PDF Studio <span>·</span> Free browser-based document tools</footer>
+</main>
+<script src="./app.js"></script>
+</body></html>
